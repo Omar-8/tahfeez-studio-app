@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
@@ -31,6 +31,18 @@ h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:8px}h3{fon
 .kpi .n{font-size:24px;font-weight:800;margin:4px 0 2px}.kpi .l{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
 .up{color:var(--ok);font-weight:700;font-size:12px}
 .hero{background:linear-gradient(135deg,#6d28d9,#0e7490);border:0;color:#fff}.hero .l{color:#e9e5ff}.hero .n{font-size:34px}
+.pk{border-radius:20px;padding:16px;background:linear-gradient(160deg,color-mix(in srgb,var(--c) 16%,#141c3d),#10172f 70%);border:1px solid color-mix(in srgb,var(--c) 35%,var(--line));position:relative;overflow:hidden;min-width:0}
+.pk .hd{display:flex;align-items:center;gap:10px}.pk .ic{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;font-size:17px;font-weight:900;color:#fff;background:var(--c);box-shadow:0 6px 18px color-mix(in srgb,var(--c) 45%,transparent);flex:none}
+.pk .nm{font-weight:800;font-size:16px}.pk .big{font-size:34px;font-weight:900;letter-spacing:-.5px;margin:12px 0 0;line-height:1}.pk .unit{font-size:13px;color:var(--mut);font-weight:600;margin-top:4px}
+.pk .meta{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}.pk .m{display:flex;align-items:center;gap:6px;background:#ffffff0d;border-radius:10px;padding:6px 10px;font-size:14px;font-weight:700}.pk .m span{color:var(--mut);font-weight:600;font-size:12px}
+.pk .spark{position:absolute;right:0;bottom:0;width:55%;height:46px;opacity:.55}
+.badge{margin-left:auto;font-size:12px;font-weight:800;padding:4px 9px;border-radius:99px;background:#22c55e22;color:#86efac;white-space:nowrap}
+.totc{border-radius:22px;padding:20px;background:radial-gradient(500px 200px at 0% 0%,#8b5cf655,transparent),radial-gradient(400px 200px at 100% 100%,#06b6d455,transparent),#131b3c;border:1px solid #8b5cf655;margin-bottom:14px}
+.totc .big{font-size:46px;font-weight:900;letter-spacing:-1px;line-height:1.05}.share{display:flex;height:12px;border-radius:99px;overflow:hidden;margin:14px 0 10px;background:#ffffff12}.share i{display:block;height:100%}
+.legend{display:flex;gap:14px;flex-wrap:wrap;font-size:13px;font-weight:600}.legend b{font-weight:800}
+.pkg{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:16px}
+@media(max-width:760px){.pkg{grid-template-columns:1fr 1fr;gap:10px}.pk{padding:14px}.pk .big{font-size:28px}.totc .big{font-size:38px}.pk .m{font-size:13px;padding:5px 8px}}
+@media(max-width:360px){.pkg{grid-template-columns:1fr}}
 .dot{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block}
 .btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
 .btn.p{background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 6px 20px #8b5cf640}.btn.g{background:var(--ok);color:#04210f}
@@ -71,7 +83,7 @@ svg text{fill:var(--mut);font-size:10px}
 <main id="main"><div class="mut">Loading…</div></main>
 <div id="sheet"></div><div id="busy" style="display:none;position:fixed;top:0;left:0;right:0;z-index:70;text-align:center;padding:8px;background:linear-gradient(90deg,#6d28d9,#0e7490);font-weight:700"></div>
 <script>
-const P={youtube:['YouTube','#ff4d4d','▶'],facebook:['Facebook','#3b82f6','f'],instagram:['Instagram','#e1306c','◎'],tiktok:['TikTok','#25f4ee','♪'],telegram:['Telegram','#2aabee','✈']};
+const P={youtube:['YouTube','#ff3b3b','▶'],facebook:['Facebook','#3b82f6','f'],instagram:['Instagram','#e1306c','◎'],tiktok:['TikTok','#14c7c2','♪'],telegram:['Telegram','#2aabee','✈']};
 const PUB=['youtube','facebook','instagram','tiktok'];
 let tab=localStorage.tab||'home',H={},R={},G={},S={};
 const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
@@ -128,9 +140,16 @@ async function home(){H=(await data()).home;const k=H.kpis,pl=k.platforms;H.toda
  const total=Object.values(pl).reduce((a,x)=>a+x.views,0),t24=Object.values(pl).reduce((a,x)=>a+(x.views_24h||0),0),likes=Object.values(pl).reduce((a,x)=>a+x.likes,0);
  const errs=Object.entries(k.errors||{});
  let h=errs.length?`<div class="err">⚠️ ${errs.map(([a,b])=>`<b>${esc(a)}</b>: ${esc(b)}`).join('<br>')}</div>`:'';
- h+=`<div class="grid k5" style="margin-bottom:16px"><div class="kpi hero"><div class="l">Total views · all platforms</div><div class="n">${fmt(total)}</div><div class="l">${t24>0?`<span class="up" style="color:#bbf7d0">+${fmt(t24)} in 24 h</span> · `:''}${fmt(likes)} likes</div></div>`+
- ['youtube','tiktok','facebook','instagram'].map(p=>{const x=pl[p];return `<div class="kpi" style="--c:${pcolor(p)}"><div class="l"><span class="dot"></span>${P[p][0]}</div><div class="n">${fmt(x.views)}</div>
-  <div class="l">${x.views_24h>0?`<span class="up">+${fmt(x.views_24h)}</span>·`:''} ${fmt(x.likes)} ♥ · ${x.followers==null?'':fmt(x.followers)+' followers'}</div></div>`}).join('')+`</div>`;
+ const order=['tiktok','youtube','facebook','instagram'].concat(pl.telegram&&pl.telegram.posts?['telegram']:[]);
+ const t24s=t24>0?`<span class="badge">+${fmt(t24)} in 24 h</span>`:'';
+ h+=`<div class="totc"><div class="row"><span class="mut" style="font-weight:700;font-size:14px;color:#c7c9ff">Total views · all platforms</span>${t24s}</div>
+  <div class="big">${fmt(total)}</div><div class="mut" style="font-size:14px;margin-top:4px">${fmt(likes)} likes · ${order.reduce((a,p)=>a+(pl[p].posts||0),0)} posts</div>
+  <div class="share">${order.map(p=>`<i style="width:${total?100*pl[p].views/total:0}%;background:${pcolor(p)}"></i>`).join('')}</div>
+  <div class="legend">${order.map(p=>`<span><span class="dot" style="--c:${pcolor(p)}"></span> ${P[p][0]} <b>${total?Math.round(100*pl[p].views/total):0}%</b></span>`).join('')}</div></div>`;
+ h+=`<div class="pkg">${order.filter(p=>p!='telegram'||pl[p].posts).map(p=>{const x=pl[p];return `<div class="pk" style="--c:${pcolor(p)};cursor:pointer" onclick="platformPage('${p}')">${spark(k.chart,p)}
+  <div class="hd"><div class="ic">${P[p][2]}</div><div class="nm">${P[p][0]}</div>${x.views_24h>0?`<span class="badge">+${fmt(x.views_24h)}</span>`:''}</div>
+  <div class="big">${fmt(x.views)}</div><div class="unit">views</div>
+  <div class="meta"><div class="m">♥ ${fmt(x.likes)} <span>likes</span></div>${x.followers==null?'':`<div class="m">👥 ${fmt(x.followers)} <span>followers</span></div>`}</div></div>`}).join('')}</div>`;
  h+=`<div class="grid two"><div class="card"><h2>📅 Today's reels <span class="mut" style="margin-left:auto;font-weight:400">${esc(H.today)}</span></h2>${['ar','en'].map(todayCard).join('<div style="height:14px"></div>')}</div>
   <div class="card"><h2>📈 Views over time</h2>${chart(k.chart)}<div class="chips" style="margin-top:8px">${PUB.concat('telegram').filter(p=>pl[p]&&pl[p].posts).map(p=>`<span class="pc" style="--c:${pcolor(p)}"><span class="dot"></span>${P[p][0]}</span>`).join('')}</div></div></div>`;
  h+=`<div class="grid two"><div class="card"><h2>⬆️ Add a new reel</h2><p class="mut">From this PC or your phone. It joins the daily rotation.</p>
@@ -146,6 +165,30 @@ function todayCard(l){const t=H.plan[l],pr=H.progress[l];if(!t)return `<div clas
  <div class="mut" style="margin:8px 0 4px">Round ${pr.round} · ${pr.posted}/${pr.total} posted</div><div class="bar"><i style="width:${pct}%"></i></div>
  <div class="row" style="margin-top:12px;gap:8px">${t.done?`<button class="btn s" onclick="openReel('${esc(v.file).replace(/'/g,"\\'")}')">Details</button>`:`<button class="btn p" onclick="publishSheet('${esc(v.file).replace(/'/g,"\\'")}')">🚀 Publish to all</button>
  <button class="btn s" onclick="reelAct('${esc(v.file).replace(/'/g,"\\'")}','skip')">Skip</button><button class="btn s" onclick="reelAct('${esc(v.file).replace(/'/g,"\\'")}','posted')">Already posted</button>`}</div></div></div>`}
+let psort=localStorage.psort||'new';
+function platformPage(p){window._pp=p;const x=H.kpis.platforms[p],list=[...(H.posts[p]||[])];
+ const by={new:(a,b)=>b.published.localeCompare(a.published),views:(a,b)=>(b.views||0)-(a.views||0),likes:(a,b)=>(b.likes||0)-(a.likes||0),eng:(a,b)=>(b.engagement||0)-(a.engagement||0)};list.sort(by[psort]);
+ const avg=list.length?Math.round(list.reduce((a,i)=>a+(i.views||0),0)/list.length):0,best=[...list].sort(by.views)[0];
+ $('#upd').innerHTML='';window.scrollTo(0,0);
+ $('#main').innerHTML=`<button class="btn s" onclick="render()">← Back</button>
+ <div class="pk" style="--c:${pcolor(p)};margin:14px 0"><div class="hd"><div class="ic">${P[p][2]}</div><div class="nm" style="font-size:20px">${P[p][0]}</div>${x.views_24h>0?`<span class="badge">+${fmt(x.views_24h)} in 24 h</span>`:''}</div>
+  <div class="row" style="gap:22px;margin-top:14px">${[['views',x.views],['likes',x.likes],['posts',list.length],['followers',x.followers],['avg views/post',avg]].filter(a=>a[1]!=null).map(([l,n])=>`<div><div class="big" style="font-size:28px;margin:0">${fmt(n)}</div><div class="unit">${l}</div></div>`).join('')}</div>
+  ${best?`<div class="mut" style="margin-top:12px">🏆 Best: <b style="color:var(--ink)">${esc((best.title||'').slice(0,60))}</b> · ${fmt(best.views)} views</div>`:''}</div>
+ <div class="row" style="margin-bottom:12px"><div class="seg">${[['new','Newest'],['views','Most viewed'],['likes','Most liked'],['eng','Engagement']].map(([k,l])=>`<button class="${k==psort?'on':''}" onclick="psort=localStorage.psort='${k}';platformPage('${p}')">${l}</button>`).join('')}</div></div>
+ ${list.map((i,n)=>`<div class="card row" style="align-items:flex-start;gap:14px;padding:12px">
+  ${i.thumb?`<img src="${esc(i.thumb)}" referrerpolicy="no-referrer" style="width:68px;aspect-ratio:9/16;object-fit:cover;border-radius:12px;background:#000;flex:none" onerror="this.style.visibility='hidden'">`:`<div style="width:68px;aspect-ratio:9/16;border-radius:12px;background:#ffffff10;flex:none;display:grid;place-items:center;color:var(--mut)">#${n+1}</div>`}
+  <div class="grow"><div style="font-weight:700;font-size:14px;line-height:1.35;max-height:2.7em;overflow:hidden" dir=auto>${esc(i.title||'(no caption)')}</div>
+   <div class="mut" style="margin-top:3px">${esc(i.published)}${i.reel?` · 🎬 ${esc(i.reel)}`:''}</div>
+   <div class="meta" style="display:flex;gap:6px;flex-wrap:wrap;margin-top:8px">
+    <span class="pc" style="font-size:14px;padding:5px 9px"><b style="color:${pcolor(p)}">▶</b> <b style="color:var(--ink)">${fmt(i.views)}</b></span>
+    <span class="pc" style="font-size:14px;padding:5px 9px">♥ <b style="color:var(--ink)">${fmt(i.likes)}</b></span>
+    ${i.comments!=null?`<span class="pc" style="font-size:14px;padding:5px 9px">💬 <b style="color:var(--ink)">${fmt(i.comments)}</b></span>`:''}
+    ${i.shares!=null?`<span class="pc" style="font-size:14px;padding:5px 9px">↗ <b style="color:var(--ink)">${fmt(i.shares)}</b></span>`:''}
+    ${i.engagement!=null?`<span class="pc" style="font-size:14px;padding:5px 9px">⚡ <b style="color:var(--ink)">${i.engagement}%</b></span>`:''}</div></div>
+  ${i.url?`<a class="btn s" target=_blank rel=noopener href="${esc(i.url)}">Open</a>`:''}</div>`).join('')||'<p class="mut">No posts collected yet.</p>'}`}
+function spark(pts,p){const v=(pts||[]).map(x=>x[p]?.[0]||0).filter((x,i,a)=>a.length>1);if(v.length<3||Math.max(...v)==Math.min(...v))return '';
+ const lo=Math.min(...v),hi=Math.max(...v),W=200,Hh=46,X=i=>i*W/(v.length-1),Y=y=>Hh-4-(y-lo)/(hi-lo)*(Hh-10);
+ const d=v.map((y,i)=>X(i)+','+Y(y)).join(' ');return `<svg class="spark" viewBox="0 0 ${W} ${Hh}" preserveAspectRatio="none"><polygon fill="${pcolor(p)}" opacity=".25" points="0,${Hh} ${d} ${W},${Hh}"/><polyline fill="none" stroke="${pcolor(p)}" stroke-width="2.5" points="${d}"/></svg>`}
 function chart(pts){if(!pts||pts.length<2)return '<p class="mut">The chart fills in as stats are collected (every 5 minutes).</p>';
  const W=520,Hh=170,ps=PUB.concat('telegram').filter(p=>pts.some(x=>x[p]&&x[p][0]));const max=Math.max(1,...pts.flatMap(x=>ps.map(p=>x[p]?.[0]||0)));
  const X=i=>30+i*(W-40)/(pts.length-1),Y=v=>Hh-20-(v/max)*(Hh-35);

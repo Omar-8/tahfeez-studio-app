@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob:; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0b1020">
+<link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png">
+<link rel="apple-touch-icon" href="icon-192.png"><meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes"><meta name="apple-mobile-web-app-title" content="Studio">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+<title>Studio</title>
+<style>
+:root{--bg:#0b1020;--panel:#121a33;--panel2:#18224a;--line:#24305e;--ink:#e8ecff;--mut:#8f9ac8;
+--a1:#8b5cf6;--a2:#06b6d4;--ok:#22c55e;--warn:#f59e0b;--bad:#ef4444;
+--yt:#ff4d4d;--fb:#3b82f6;--ig:#e1306c;--tt:#25f4ee;--tg:#2aabee;--r:18px}
+*{box-sizing:border-box}html,body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.45 system-ui,-apple-system,Segoe UI,Roboto,sans-serif}
+body{background:radial-gradient(1200px 600px at 10% -10%,#2a1b5c55,transparent),radial-gradient(900px 500px at 110% 10%,#06364a66,transparent),var(--bg);min-height:100vh}
+a{color:#7dd3fc}button{font:inherit;color:inherit}
+header{position:sticky;top:0;z-index:20;display:flex;align-items:center;gap:14px;padding:12px 18px;background:#0b1020cc;backdrop-filter:blur(12px);border-bottom:1px solid var(--line)}
+.logo{font-weight:800;font-size:18px;letter-spacing:.2px}.logo b{background:linear-gradient(90deg,var(--a1),var(--a2));-webkit-background-clip:text;color:transparent}
+.upd{margin-left:auto;color:var(--mut);font-size:12px;display:flex;gap:8px;align-items:center}
+nav.tabs{display:flex;gap:6px}nav.tabs button{background:none;border:0;padding:8px 14px;border-radius:12px;color:var(--mut);cursor:pointer;font-weight:600}
+nav.tabs button.on{background:linear-gradient(135deg,#8b5cf633,#06b6d433);color:var(--ink);box-shadow:inset 0 0 0 1px #8b5cf655}
+main{max-width:1180px;margin:0 auto;padding:18px 16px 40px}
+.card{background:linear-gradient(180deg,var(--panel),#101731);border:1px solid var(--line);border-radius:var(--r);padding:16px;margin-bottom:16px}
+h2{font-size:17px;margin:0 0 12px;display:flex;align-items:center;gap:8px}h3{font-size:15px;margin:0 0 8px}
+.mut{color:var(--mut);font-size:13px}.row{display:flex;gap:12px;flex-wrap:wrap;align-items:center}.grow{flex:1;min-width:0}
+.grid{display:grid;gap:12px}.k5{grid-template-columns:repeat(5,1fr)}.two{grid-template-columns:1fr 1fr}
+.kpi{border-radius:16px;padding:14px;background:var(--panel2);border:1px solid var(--line);position:relative;overflow:hidden}
+.kpi:before{content:"";position:absolute;inset:0 0 auto 0;height:3px;background:var(--c)}
+.kpi .n{font-size:24px;font-weight:800;margin:4px 0 2px}.kpi .l{font-size:12px;color:var(--mut);display:flex;align-items:center;gap:6px}
+.up{color:var(--ok);font-weight:700;font-size:12px}
+.hero{background:linear-gradient(135deg,#6d28d9,#0e7490);border:0;color:#fff}.hero .l{color:#e9e5ff}.hero .n{font-size:34px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--c);display:inline-block}
+.btn{border:0;border-radius:12px;padding:10px 16px;font-weight:700;cursor:pointer;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line)}
+.btn.p{background:linear-gradient(135deg,var(--a1),var(--a2));box-shadow:0 6px 20px #8b5cf640}.btn.g{background:var(--ok);color:#04210f}
+.btn.s{padding:7px 12px;font-size:13px}.btn.r{color:#fecaca;box-shadow:inset 0 0 0 1px #7f1d1d}.btn:disabled{opacity:.45;cursor:default}
+.pill{display:inline-flex;align-items:center;gap:5px;font-size:12px;font-weight:700;padding:3px 9px;border-radius:99px;background:#ffffff12}
+.pill.ar{background:#10b98126;color:#6ee7b7}.pill.en{background:#3b82f626;color:#93c5fd}.pill.q{background:#f59e0b26;color:#fcd34d}
+.pill.ok{background:#22c55e26;color:#86efac}.pill.today{background:linear-gradient(135deg,#8b5cf6,#06b6d4);color:#fff}
+.reel{display:flex;gap:14px}.thumb{width:110px;aspect-ratio:9/16;border-radius:14px;object-fit:cover;background:#000;flex:none;box-shadow:0 8px 24px #0008}
+.bar{height:8px;border-radius:9px;background:#ffffff14;overflow:hidden}.bar i{display:block;height:100%;background:linear-gradient(90deg,var(--a1),var(--a2))}
+.chips{display:flex;gap:6px;flex-wrap:wrap}.pc{font-size:12px;padding:3px 8px;border-radius:9px;background:#ffffff10;display:inline-flex;gap:5px;align-items:center}
+.pc b{color:var(--c)}
+.rg{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px}
+.rc{background:var(--panel2);border:1px solid var(--line);border-radius:16px;overflow:hidden;cursor:pointer;transition:.15s}.rc:hover{transform:translateY(-2px);border-color:#8b5cf688}
+.rc img{width:100%;aspect-ratio:9/12;object-fit:cover;display:block;background:#000}.rc .b{padding:10px}.rc .t{font-weight:700;font-size:13px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.seg{display:inline-flex;background:var(--panel2);border-radius:12px;padding:3px;box-shadow:inset 0 0 0 1px var(--line)}.seg button{border:0;background:none;padding:6px 12px;border-radius:9px;cursor:pointer;color:var(--mut);font-weight:700}.seg button.on{background:#ffffff18;color:var(--ink)}
+input,select,textarea{font:inherit;color:var(--ink);background:#0d1430;border:1px solid var(--line);border-radius:12px;padding:9px 11px;width:100%}
+textarea{min-height:120px;resize:vertical}label.f{display:block;margin:10px 0 4px;color:var(--mut);font-size:13px}
+.toggle{display:inline-flex;align-items:center;gap:8px;padding:8px 12px;border-radius:12px;background:var(--panel2);box-shadow:inset 0 0 0 1px var(--line);cursor:pointer;font-weight:700;font-size:13px;user-select:none}
+.toggle.on{box-shadow:inset 0 0 0 2px var(--c);background:color-mix(in srgb,var(--c) 18%,var(--panel2))}.toggle.off{opacity:.4;cursor:not-allowed}
+.sheet{position:fixed;inset:0;background:#000a;z-index:50;display:flex;align-items:flex-end;justify-content:center}
+.sheet>div{background:var(--panel);border:1px solid var(--line);border-radius:22px 22px 0 0;width:min(760px,100%);max-height:92vh;overflow:auto;padding:18px}
+@media(min-width:800px){.sheet{align-items:center}.sheet>div{border-radius:22px}}
+details{border-top:1px solid var(--line);padding-top:10px;margin-top:10px}summary{cursor:pointer;font-weight:700;list-style:none}summary::after{content:" ▾";color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:14px}td,th{padding:8px 6px;border-bottom:1px solid var(--line);text-align:left;vertical-align:top}
+.err{background:#7f1d1d55;border:1px solid #b91c1c;border-radius:12px;padding:10px;font-size:13px;margin-bottom:14px}
+.toast{position:fixed;bottom:calc(30px + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);background:#111827;border:1px solid var(--line);padding:10px 16px;border-radius:12px;z-index:60}
+svg text{fill:var(--mut);font-size:10px}
+@media(max-width:760px){
+ header{padding:10px 12px 6px;flex-wrap:wrap;row-gap:6px;padding-top:calc(10px + env(safe-area-inset-top))}
+ nav.tabs{order:3;width:100%;justify-content:space-between;gap:4px}
+ nav.tabs button{flex:1;display:flex;flex-direction:column;align-items:center;font-size:11px;padding:6px 4px}nav.tabs button span{font-size:19px}
+ .k5{grid-template-columns:1fr 1fr}.k5 .hero{grid-column:1/-1}.two{grid-template-columns:1fr}.thumb{width:92px}main{padding:12px 12px calc(30px + env(safe-area-inset-bottom))}
+}
+@media(min-width:761px){nav.tabs button span{margin-right:6px}}
+</style></head><body>
+<header><div class="logo"><b>Studio</b></div><nav class="tabs" id="tabs"></nav><div class="upd" id="upd"></div></header>
+<main id="main"><div class="mut">Loading…</div></main>
+<div id="sheet"></div><div id="busy" style="display:none;position:fixed;top:0;left:0;right:0;z-index:70;text-align:center;padding:8px;background:linear-gradient(90deg,#6d28d9,#0e7490);font-weight:700"></div>
+<script>
+const P={youtube:['YouTube','#ff4d4d','▶'],facebook:['Facebook','#3b82f6','f'],instagram:['Instagram','#e1306c','◎'],tiktok:['TikTok','#25f4ee','♪'],telegram:['Telegram','#2aabee','✈']};
+const PUB=['youtube','facebook','instagram','tiktok'];
+let tab=localStorage.tab||'home',H={},R={},G={},S={};
+const $=s=>document.querySelector(s),esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const fmt=n=>n==null?'–':n>=1e6?(n/1e6).toFixed(1)+'M':n>=1e4?Math.round(n/1e3)+'K':n>=1e3?(n/1e3).toFixed(1)+'K':String(n);
+const enc=encodeURIComponent;
+let REPO=localStorage.ghRepo||'',GH='https://api.github.com/repos/'+REPO;let D=null,TK=localStorage.ghToken||'',THC={};
+const sleep=ms=>new Promise(r=>setTimeout(r,ms));
+async function gh(path,opt={}){const r=await fetch(path.startsWith('http')?path:GH+path,{method:opt.method||'GET',body:opt.body,headers:{Authorization:'Bearer '+TK,Accept:opt.accept||'application/vnd.github+json','X-GitHub-Api-Version':'2022-11-28'}});if(r.status==401){signOut();throw new Error('signed out')}return r}
+async function data(force){if(!D||force){const r=await gh('/contents/derived.json?ref=live&t='+Date.now(),{accept:'application/vnd.github.raw+json'});if(!r.ok)throw new Error('Could not load ('+r.status+')');D=await r.json();H=D.home;R=D.reels;G=D.groups;S=D.settings}return D}
+function busy(t){const b=$('#busy');b.style.display=t?'block':'none';b.textContent=t||''}
+/* every change runs in the private repo's "act" workflow (about a minute) */
+async function act(payload,label){busy((label||'Working')+'… (about a minute)');
+ const seen=new Set(((await (await gh('/actions/workflows/act.yml/runs?per_page=10')).json()).workflow_runs||[]).map(x=>x.id));
+ const r=await gh('/actions/workflows/act.yml/dispatches',{method:'POST',body:JSON.stringify({ref:'main',inputs:{payload:JSON.stringify(payload)}})});
+ if(r.status!=204){busy();toast('Could not start ('+r.status+')');return false}
+ let run=null;for(let i=0;i<150;i++){await sleep(5000);const j=await (await gh('/actions/workflows/act.yml/runs?per_page=10')).json();
+  const mine=(j.workflow_runs||[]).filter(x=>!seen.has(x.id)).sort((a,b)=>a.id-b.id)[0];if(mine){run=mine;busy((label||'Working')+'… '+({queued:'waiting for a runner',in_progress:'running'}[mine.status]||mine.status))}
+  if(run&&run.status=='completed')break}
+ busy();await data(true);if(!run||run.conclusion!='success'){toast('Something went wrong (see Actions)');return false}return true}
+async function api(p,b){/* the PC version's calls, mapped to workflow requests */
+ if(p=='/api/refresh')return act({type:'refresh'},'Refreshing stats');
+ if(p=='/api/connect/meta')return act({type:'connect_meta'},'Reconnecting Facebook + Instagram');
+ if(p=='/api/settings'&&b)return act({type:'settings',...b},'Saving settings');
+ if(p=='/api/reel')return act({type:'reel',...b},'Saving');
+ if(p=='/api/group/log')return act({type:'group_log',...b},'Saving');
+ if(p=='/api/group')return act({type:'group',group:b},'Saving group');
+ if(p=='/api/group/delete')return act({type:'group',group:b,delete:true},'Deleting group');
+ throw new Error('unmapped '+p)}
+/* thumbnails are private files: fetched with the key, cached */
+function th(f){return 'data:image/gif;base64,R0lGODlhAQABAAAAACw=" data-th="'+esc(f)}
+function loadThumbs(){for(const im of document.querySelectorAll('img[data-th]')){const f=im.dataset.th;im.removeAttribute('data-th');
+ if(!THC[f])THC[f]=gh('/contents/thumbs/'+enc(f+'.jpg')+'?ref=live',{accept:'application/vnd.github.raw+json'}).then(r=>r.ok?r.blob():null).then(b=>b?URL.createObjectURL(b):'').catch(()=>'');
+ THC[f].then(u=>{if(u)im.src=u})}}
+new MutationObserver(()=>loadThumbs()).observe(document.body,{childList:true,subtree:true});
+function signOut(){localStorage.removeItem('ghToken');localStorage.removeItem('ghRepo');TK='';REPO='';D=null;login()}
+function login(){$('#tabs').innerHTML='';$('#upd').innerHTML='';$('#main').innerHTML=`<div class="card" style="max-width:560px;margin:30px auto"><h2>🔐 Sign in</h2><p class="mut">Your data lives in your private repository. Enter its name and your access key; both stay on this device only.</p>
+ <input id=rp placeholder="owner/repository" autocomplete=off autocapitalize=off spellcheck=false><input id=tk type=password placeholder="github_pat_…" style="margin-top:8px" autocomplete=off>
+ <button class="btn p" style="margin-top:12px" onclick="signIn()">Sign in</button></div>`}
+function signIn(){const r=$('#rp').value.trim(),t=$('#tk').value.trim();if(!/^[\w.-]+\/[\w.-]+$/.test(r)||!t)return toast('Repository as owner/name, and the key');
+ REPO=r;GH='https://api.github.com/repos/'+REPO;TK=t;localStorage.ghRepo=r;localStorage.ghToken=t;start()}
+async function start(){if(!TK||!REPO)return login();try{await data(true);render()}catch(e){$('#main').innerHTML=`<div class="err">${esc(e.message)}</div><button class="btn" onclick="signOut()">Sign in again</button>`}}
+function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2200)}
+function copy(t){navigator.clipboard?.writeText(t);toast('Copied')}
+const TABS=[['home','🏠','Home'],['reels','🎬','Reels'],['groups','👥','Groups'],['settings','⚙️','Settings']];
+function nav(){$('#tabs').innerHTML=TABS.map(([k,i,l])=>`<button class="${k==tab?'on':''}" onclick="go('${k}')"><span>${i}</span>${l}</button>`).join('')}
+function go(t){tab=localStorage.tab=t;nav();render()}
+async function render(){nav();({home,reels,groups,settings})[tab]()}
+function pcolor(p){return P[p]?.[1]||'#888'}
+function langPill(v){return v.guessed?`<span class="pill q">${v.lang.toUpperCase()}?</span>`:`<span class="pill ${v.lang}">${v.lang=='ar'?'العربية':'English'}</span>`}
+
+/* ---------------- HOME ---------------- */
+async function home(){H=(await data()).home;const k=H.kpis,pl=k.platforms;H.today=D.today;
+ $('#upd').innerHTML=`${k.updated?'Updated '+esc(k.updated.slice(11)):''} <button class="btn s" onclick="refresh(this)">↻</button>`;
+ const total=Object.values(pl).reduce((a,x)=>a+x.views,0),t24=Object.values(pl).reduce((a,x)=>a+(x.views_24h||0),0),likes=Object.values(pl).reduce((a,x)=>a+x.likes,0);
+ const errs=Object.entries(k.errors||{});
+ let h=errs.length?`<div class="err">⚠️ ${errs.map(([a,b])=>`<b>${esc(a)}</b>: ${esc(b)}`).join('<br>')}</div>`:'';
+ h+=`<div class="grid k5" style="margin-bottom:16px"><div class="kpi hero"><div class="l">Total views · all platforms</div><div class="n">${fmt(total)}</div><div class="l">${t24>0?`<span class="up" style="color:#bbf7d0">+${fmt(t24)} in 24 h</span> · `:''}${fmt(likes)} likes</div></div>`+
+ ['youtube','tiktok','facebook','instagram'].map(p=>{const x=pl[p];return `<div class="kpi" style="--c:${pcolor(p)}"><div class="l"><span class="dot"></span>${P[p][0]}</div><div class="n">${fmt(x.views)}</div>
+  <div class="l">${x.views_24h>0?`<span class="up">+${fmt(x.views_24h)}</span>·`:''} ${fmt(x.likes)} ♥ · ${x.followers==null?'':fmt(x.followers)+' followers'}</div></div>`}).join('')+`</div>`;
+ h+=`<div class="grid two"><div class="card"><h2>📅 Today's reels <span class="mut" style="margin-left:auto;font-weight:400">${esc(H.today)}</span></h2>${['ar','en'].map(todayCard).join('<div style="height:14px"></div>')}</div>
+  <div class="card"><h2>📈 Views over time</h2>${chart(k.chart)}<div class="chips" style="margin-top:8px">${PUB.concat('telegram').filter(p=>pl[p]&&pl[p].posts).map(p=>`<span class="pc" style="--c:${pcolor(p)}"><span class="dot"></span>${P[p][0]}</span>`).join('')}</div></div></div>`;
+ h+=`<div class="grid two"><div class="card"><h2>⬆️ Add a new reel</h2><p class="mut">From this PC or your phone. It joins the daily rotation.</p>
+  <div class="row"><div class="seg" id="ulang"><button class="on" data-l="ar" onclick="seg(this)">Arabic</button><button data-l="en" onclick="seg(this)">English</button></div>
+  <label class="btn p" style="display:inline-block">Choose video<input type=file accept="video/mp4,video/*" style="display:none" onchange="upload(this)"></label></div><div id="upr" class="mut" style="margin-top:10px"></div></div>
+  <div class="card"><h2>🏆 Top reels</h2>${H.top.length?H.top.map(r=>`<div class="row" style="margin-bottom:10px;cursor:pointer" onclick="openReel('${esc(r.file).replace(/'/g,"\\'")}')"><img src="${th(r.file)}" style="width:42px;aspect-ratio:9/16;border-radius:8px;object-fit:cover"><div class="grow"><div style="font-weight:700">${esc(r.topic)}</div><div class="chips">${r.posts.map(p=>`<span class="pc" style="--c:${pcolor(p.platform)}"><b>●</b>${fmt(p.views)}</span>`).join('')}</div></div><div style="font-weight:800">${fmt(r.views)}</div></div>`).join(''):'<p class="mut">Link posts to reels in the Reels tab to see each reel\'s totals.</p>'}</div></div>`;
+ if(H.groups_due)h+=`<div class="card row" style="cursor:pointer" onclick="go('groups')"><span style="font-size:22px">👥</span><div class="grow"><b>${H.groups_due} community groups</b> are due for a post today</div><span class="btn s">Open →</span></div>`;
+ $('#main').innerHTML=h}
+function todayCard(l){const t=H.plan[l],pr=H.progress[l];if(!t)return `<div class="mut">No ${l=='ar'?'Arabic':'English'} reels.</div>`;const v=t.video,pct=pr.total?Math.round(100*pr.posted/pr.total):0;
+ return `<div class="reel"><img class="thumb" src="${th(v.file)}" onclick="openReel('${esc(v.file).replace(/'/g,"\\'")}')"><div class="grow">
+ <div class="row" style="gap:6px">${langPill(v)}${t.done?'<span class="pill ok">Posted today ✓</span>':''}</div>
+ <div style="font-weight:800;font-size:16px;margin:6px 0 2px">${esc(v.topic)}</div><div class="mut">${esc(v.file)}</div>
+ <div class="mut" style="margin:8px 0 4px">Round ${pr.round} · ${pr.posted}/${pr.total} posted</div><div class="bar"><i style="width:${pct}%"></i></div>
+ <div class="row" style="margin-top:12px;gap:8px">${t.done?`<button class="btn s" onclick="openReel('${esc(v.file).replace(/'/g,"\\'")}')">Details</button>`:`<button class="btn p" onclick="publishSheet('${esc(v.file).replace(/'/g,"\\'")}')">🚀 Publish to all</button>
+ <button class="btn s" onclick="reelAct('${esc(v.file).replace(/'/g,"\\'")}','skip')">Skip</button><button class="btn s" onclick="reelAct('${esc(v.file).replace(/'/g,"\\'")}','posted')">Already posted</button>`}</div></div></div>`}
+function chart(pts){if(!pts||pts.length<2)return '<p class="mut">The chart fills in as stats are collected (every 5 minutes).</p>';
+ const W=520,Hh=170,ps=PUB.concat('telegram').filter(p=>pts.some(x=>x[p]&&x[p][0]));const max=Math.max(1,...pts.flatMap(x=>ps.map(p=>x[p]?.[0]||0)));
+ const X=i=>30+i*(W-40)/(pts.length-1),Y=v=>Hh-20-(v/max)*(Hh-35);
+ let s=`<svg viewBox="0 0 ${W} ${Hh}" style="width:100%;height:auto">`;[0,.5,1].forEach(f=>{s+=`<line x1=30 x2=${W-10} y1=${Y(max*f)} y2=${Y(max*f)} stroke="#24305e"/><text x=0 y=${Y(max*f)+3}>${fmt(Math.round(max*f))}</text>`});
+ ps.forEach(p=>{s+=`<polyline fill=none stroke="${pcolor(p)}" stroke-width=2.5 stroke-linejoin=round points="${pts.map((x,i)=>X(i)+','+Y(x[p]?.[0]||0)).join(' ')}"/>`});
+ s+=`<text x=30 y=${Hh-4}>${esc(pts[0].t.slice(5,13).replace('T',' '))}h</text><text x=${W-80} y=${Hh-4}>${esc(pts.at(-1).t.slice(5,13).replace('T',' '))}h</text></svg>`;return s}
+function seg(b){b.parentNode.querySelectorAll('button').forEach(x=>x.classList.toggle('on',x==b))}
+async function refresh(b){b.disabled=true;await api('/api/refresh');render()}
+async function upload(inp){const f=inp.files[0];if(!f)return;const lang=document.querySelector('#ulang .on').dataset.l;
+ if(f.size>95e6)return toast('Too big (max 95 MB)');$('#upr').textContent='Reading…';
+ const b64=await new Promise(res=>{const r=new FileReader();r.onload=()=>res(r.result.split(',')[1]);r.readAsDataURL(f)});
+ const name=f.name.replace(/[^\w .-]/g,'').replace(/\.[^.]+$/,'')+'.mp4';$('#upr').textContent='Uploading…';
+ const r=await gh('/contents/incoming/'+enc(name),{method:'PUT',body:JSON.stringify({message:'upload '+name,content:b64,branch:'state'})});
+ if(!r.ok){$('#upr').textContent='Upload failed ('+r.status+')';return}
+ $('#upr').textContent='Adding to your reels…';const ok=await act({type:'ingest',files:[name],lang},'Adding the reel');
+ $('#upr').innerHTML=ok?'✅ Added. It joins the daily rotation.':'Adding failed';render()}
+/* ---------------- PUBLISH ---------------- */
+async function publishSheet(file){const T=(await data()).texts[file];window._lim=T.limits;const acc=D.home.accounts;
+ const on=PUB.filter(p=>acc[p].connected);
+ $('#sheet').innerHTML=`<div class="sheet" onclick="if(event.target==this)closeSheet()"><div><div class="row"><h2 class="grow" style="margin:0">🚀 Publish</h2><button class="btn s" onclick="closeSheet()">✕</button></div>
+ <div class="row" style="align-items:flex-start;margin-top:12px"><img src="${th(file)}" style="width:120px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#000">
+ <div class="grow"><div style="font-weight:800">${esc(file)}</div><div class="chips" style="margin:10px 0">${PUB.map(p=>`<span class="toggle ${acc[p].connected?'on':'off'}" style="--c:${pcolor(p)}" data-p="${p}" onclick="if(!this.classList.contains('off'))this.classList.toggle('on')">${P[p][2]} ${P[p][0]}</span>`).join('')}</div>
+ <div class="mut">${acc.tiktok.connected?'TikTok: only you until TikTok approves the app.':''}</div></div></div>
+ <details><summary>Edit captions & keywords</summary>${field('title','YouTube title',T,'input')}
+ ${PUB.map(p=>field(p,P[p][0]+' caption',T)).join('')}${field('tags','YouTube search tags (comma-separated)',T)}</details>
+ <div class="row" style="margin-top:14px"><button class="btn p grow" id=pubgo onclick="doPublish('${esc(file).replace(/'/g,"\\'")}')" ${on.length?'':'disabled'}>Publish to selected</button></div><div id=prog style="margin-top:12px"></div></div></div>`}
+function field(k,label,T,kind){const lim=T.limits[k];const v=T[k]||'';const tag=kind=='input'?`<input id="tx_${k}" dir=auto value="${esc(v)}" oninput="cnt('${k}',${lim})">`:`<textarea id="tx_${k}" dir=auto oninput="cnt('${k}',${lim})" style="min-height:${k=='tags'?70:110}px">${esc(v)}</textarea>`;
+ return `<label class="f">${esc(label)} <span id="cn_${k}" style="float:right">${cntText(k=='tags'?tagLen(v):v.length,lim)}</span></label>${tag}`}
+function tagLen(v){const t=v.split(',').map(x=>x.trim()).filter(Boolean);return t.reduce((a,x)=>a+x.length+(x.includes(' ')?2:0),0)+Math.max(0,t.length-1)}
+function cntText(n,lim){const c=n>lim?'#fca5a5':n>lim*.9?'#fcd34d':'#86efac';return `<span style="color:${c}">${n}/${lim}</span>`}
+function cnt(k,lim){const v=$('#tx_'+k).value;$('#cn_'+k).innerHTML=cntText(k=='tags'?tagLen(v):v.length,lim)}
+function closeSheet(){$('#sheet').innerHTML='';render()}
+async function doPublish(file){const plats=[...document.querySelectorAll('.toggle.on')].map(x=>x.dataset.p);if(!plats.length)return toast('Pick a platform');
+ const tx={};['title','tags',...PUB].forEach(k=>tx[k]=$('#tx_'+k).value);
+ const over=['title',...PUB].filter(k=>tx[k].length>window._lim[k]);if(over.length)return toast('Too long: '+over.join(', '));
+ $('#pubgo').disabled=true;const id='r'+Date.now();$('#prog').innerHTML='<p class="mut">Publishing runs on GitHub; uploading to each platform takes a few minutes. You can close this, it continues.</p>';
+ const ok=await act({type:'publish',video:file,platforms:plats,texts:tx,request:id},'Publishing');
+ const res=(D.requests[id]||{}).result||{};
+ $('#prog').innerHTML=plats.map(p=>{const s=res[p]||{};const ic={done:'✅',failed:'❌'}[s.state]||'❔';
+  return `<div class="row" style="margin:6px 0"><span class="dot" style="--c:${pcolor(p)}"></span><b>${P[p][0]}</b><span class="mut">${ic} ${esc(s.state||'no result')}</span>${s.url?`<a target=_blank rel=noopener href="${esc(s.url.split(' ')[0])}">open</a>`:''}${s.error?`<span style="color:#fca5a5">${esc(s.error)}</span>`:''}</div>`}).join('');
+ $('#pubgo').textContent=ok?'Done ✓':'Finished with errors'}
+/* ---------------- REELS ---------------- */
+let rf=localStorage.rf||'all',rq='';
+async function reels(){R=(await data()).reels;$('#upd').innerHTML='';const pr=R.progress;
+ const f={all:()=>1,ar:v=>v.lang=='ar',en:v=>v.lang=='en',todo:v=>!v.posted,posted:v=>v.posted,lang:v=>v.guessed};
+ const list=R.reels.filter(f[rf]).filter(v=>!rq||v.file.toLowerCase().includes(rq)).sort((a,b)=>b.today-a.today||b.views-a.views||a.posted-b.posted);
+ let h=`<div class="grid two">${['ar','en'].map(l=>`<div class="card"><div class="row"><span class="pill ${l}">${l=='ar'?'العربية':'English'}</span><b class="grow">Round ${pr[l].round}</b><span class="mut">${pr[l].posted}/${pr[l].total} posted</span></div><div class="bar" style="margin-top:10px"><i style="width:${pr[l].total?100*pr[l].posted/pr[l].total:0}%"></i></div></div>`).join('')}</div>`;
+ h+=`<div class="row" style="margin-bottom:14px"><div class="seg">${[['all','All'],['ar','Arabic'],['en','English'],['todo','Not posted'],['posted','Posted'],['lang','Language?']].map(([k,l])=>`<button class="${k==rf?'on':''}" onclick="rf=localStorage.rf='${k}';reels()">${l}</button>`).join('')}</div>
+  <input placeholder="Search reels" style="max-width:220px" value="${esc(rq)}" oninput="rq=this.value.toLowerCase();clearTimeout(window._q);window._q=setTimeout(reels,250)"></div>`;
+ h+=`<div class="rg">${list.map(v=>`<div class="rc" onclick="openReel('${esc(v.file).replace(/'/g,"\\'")}')"><img loading=lazy src="${th(v.file)}"><div class="b"><div class="t">${esc(v.topic)}</div>
+  <div class="row" style="gap:5px;margin:6px 0">${langPill(v)}${v.today?'<span class="pill today">Today</span>':v.posted?'<span class="pill ok">Posted</span>':''}${v.in_season?'':'<span class="pill">Seasonal</span>'}</div>
+  <div class="row"><b style="font-size:18px">${fmt(v.views)}</b><span class="mut">views</span></div><div class="chips">${v.posts.map(p=>`<span class="pc" style="--c:${pcolor(p.platform)}"><b>●</b>${fmt(p.views)}</span>`).join('')}</div></div></div>`).join('')}</div>`;
+ $('#main').innerHTML=h}
+async function openReel(file){if(!R.reels)R=await api('/api/reels');const v=R.reels.find(x=>x.file==file);if(!v)return;const U=R.unlinked;const q=esc(file).replace(/'/g,"\\'");
+ $('#sheet').innerHTML=`<div class="sheet" onclick="if(event.target==this)closeSheet()"><div><div class="row"><h2 class="grow" style="margin:0">${esc(v.topic)}</h2><button class="btn s" onclick="closeSheet()">✕</button></div>
+ <div class="row" style="align-items:flex-start;margin-top:12px"><img src="${th(file)}" style="width:140px;aspect-ratio:9/16;object-fit:cover;border-radius:14px;background:#000"><div class="grow">
+ <div class="mut">${esc(file)}</div><div class="row" style="margin:10px 0"><div class="seg"><button class="${v.lang=='ar'?'on':''}" onclick="reelAct('${q}','lang','ar')">Arabic</button><button class="${v.lang=='en'?'on':''}" onclick="reelAct('${q}','lang','en')">English</button></div>${v.guessed?'<span class="pill q">language guessed</span>':''}</div>
+ <div class="row" style="margin:6px 0"><b style="font-size:26px">${fmt(v.views)}</b><span class="mut">views · ${fmt(v.likes)} likes</span></div>
+ <div class="row" style="gap:8px;margin-top:10px"><button class="btn p" onclick="publishSheet('${q}')">🚀 Publish</button>${v.posted?`<button class="btn s" onclick="reelAct('${q}','unposted')">Mark not posted</button>`:`<button class="btn s" onclick="reelAct('${q}','posted')">Already posted</button>`}<button class="btn s" onclick="reelAct('${q}','skip')">Skip in rotation</button></div></div></div>
+ <h3 style="margin-top:18px">Posts of this reel</h3>${v.posts.length?`<table>${v.posts.map(p=>`<tr><td><span class="dot" style="--c:${pcolor(p.platform)}"></span> ${P[p.platform]?.[0]||p.platform}</td><td>${fmt(p.views)} views · ${fmt(p.likes)} ♥</td><td class="mut">${esc(p.published)}</td><td><a target=_blank rel=noopener href="${esc(p.url)}">open</a> <button class="btn s r" onclick="reelAct('${q}','unlink',null,'${esc(p.key)}')">unlink</button></td></tr>`).join('')}</table>`:'<p class="mut">No posts linked yet.</p>'}
+ <details><summary>Link a post you already published</summary><p class="mut">Pick this reel's post on each platform; its views then count for this reel.</p>${PUB.filter(p=>U[p]&&U[p].length).map(p=>`<label class="f"><span class="dot" style="--c:${pcolor(p)}"></span> ${P[p][0]}</label><select onchange="if(this.value)reelAct('${q}','link',null,this.value)"><option value="">Choose…</option>${U[p].map(x=>`<option value="${esc(x.key)}">${esc(x.published)} · ${fmt(x.views)} views · ${esc((x.title||'').slice(0,50))}</option>`).join('')}</select>`).join('')||'<p class="mut">Every collected post is linked.</p>'}</details></div></div>`}
+async function reelAct(file,action,lang,key){$('#sheet').innerHTML='';await api('/api/reel',{video:file,action,lang,key});toast({posted:'Marked as posted',unposted:'Marked not posted',skip:'Moved to the end of the round',lang:'Language saved',link:'Linked',unlink:'Unlinked'}[action]);
+ R=D.reels;render()}
+
+/* ---------------- GROUPS ---------------- */
+async function groups(){G=(await data()).groups;$('#upd').innerHTML='';const T=G.tasks;
+ let h=`<div class="card"><h2>👥 Today in community groups</h2>${!G.groups.length?'<p class="mut">Add the groups you belong to below (use "Find groups"). Each day this lists the ones due, with a video and a caption in the group\'s language.</p>':!T.length?'<p>All done for today ✓</p>':''}${T.map(taskCard).join('')}</div>`;
+ h+=`<div class="card"><details ${G.groups.length?'':'open'}><summary>➕ Add a group</summary>${gform({})}</details>
+ <details><summary>📋 Your groups (${G.groups.length})</summary><table>${G.groups.map(g=>{const s=G.stats['g:'+g.id]||{};return `<tr><td><a target=_blank rel=noopener href="${esc(g.url)}">${esc(g.name)}</a><div class="mut">${esc(g.platform)} · ${esc(G.langs[g.lang]?.name)} · ${fmt(g.members)} members</div></td><td class="mut">every ${g.every_days} d<br>${esc(g.status)}</td><td class="mut">${s.posted||0} posts<br>${esc(s.last||'')}</td><td><button class="btn s" onclick='editG(${JSON.stringify(g.id)})'>Edit</button></td></tr>`}).join('')}</table></details>
+ <details><summary>🔎 Find groups</summary>${Object.entries(G.langs).map(([k,L])=>`<h3 style="margin-top:12px">${esc(L.name)} <span class="mut">${esc(L.countries)}</span></h3><div class="chips">${L.search.map(q=>`<span class="pc">${esc(q)}: <a target=_blank rel=noopener href="https://www.facebook.com/groups/search/groups/?q=${enc(q)}">FB</a> <a target=_blank rel=noopener href="https://www.google.com/search?q=${enc('site:t.me '+q)}">TG</a> <a target=_blank rel=noopener href="https://www.google.com/search?q=${enc('chat.whatsapp.com '+q)}">WA</a></span>`).join('')}</div>`).join('')}</details>
+ <details><summary>🧾 Log</summary><table>${G.log.map(p=>`<tr><td>${esc(p.date)}</td><td>${esc((G.groups.find(g=>'g:'+g.id==p.target)||{}).name||p.target)}</td><td>${esc(p.status)}</td><td class="mut">${esc(p.video)}</td></tr>`).join('')}</table></details></div>`;
+ $('#main').innerHTML=h}
+function taskCard(t,i){const g=t.group,L=G.langs[g.lang],tg='g:'+g.id;
+ if(t.kind=='ask')return `<div class="card" style="background:var(--panel2)"><b>${esc(g.name)}</b> <span class="mut">ask the admin first</span><textarea id=m${i} dir=${L.dir}>${esc(t.message)}</textarea>
+  <div class="row" style="margin-top:8px"><button class="btn s" onclick="copy($('#m${i}').value)">Copy message</button><a class="btn s" target=_blank rel=noopener href="${esc(g.url)}">Open group</a><button class="btn s" onclick="glog('${tg}','asked','${g.lang}')">Sent</button><button class="btn s g" onclick="glog('${tg}','approved','${g.lang}',{group_status:'active'})">Approved</button><button class="btn s r" onclick="glog('${tg}','refused','${g.lang}',{group_status:'paused'})">Refused</button></div></div>`;
+ const v=t.video;return `<div class="card" style="background:var(--panel2)"><div class="reel"><img class="thumb" style="width:80px" src="${th(v.file)}"><div class="grow"><b>${esc(g.name)}</b><div class="mut">${esc(g.platform)} · ${esc(L.name)} · last: ${esc(t.last||'never')}</div>${g.notes?`<div class="mut">📌 ${esc(g.notes)}</div>`:''}
+ <textarea id=c${i} dir=${L.dir} style="margin-top:8px">${esc(t.caption)}</textarea><div class="row" style="margin-top:8px;gap:6px">
+ <button class="btn s p" onclick="copy($('#c${i}').value)">1 · Copy caption</button><a class="btn s p" target=_blank rel=noopener href="${esc(g.url)}">2 · Open group</a>
+ <button class="btn s g" onclick="glog('${tg}','posted','${g.lang}',{video:'${esc(v.file).replace(/'/g,"\\'")}',caption_idx:${t.caption_idx}})">3 · Posted ✓</button><button class="btn s" onclick="glog('${tg}','skipped','${g.lang}')">Skip</button><button class="btn s r" onclick="glog('${tg}','removed','${g.lang}',{group_status:'paused'})">Not allowed</button></div></div></div></div>`}
+async function glog(target,status,lang,extra={}){await api('/api/group/log',{target,status,lang,...extra});groups()}
+function gform(g){const L=Object.entries(G.langs).map(([k,v])=>`<option value=${k} ${g.lang==k?'selected':''}>${esc(v.name)}</option>`).join('');
+ return `<div class="grid two" style="margin-top:10px"><input id=f_name placeholder="Group name" value="${esc(g.name)}"><input id=f_url placeholder="Link https://…" value="${esc(g.url)}">
+ <select id=f_platform>${G.platforms.map(p=>`<option ${g.platform==p?'selected':''}>${p}</option>`).join('')}</select><select id=f_lang>${L}</select>
+ <input id=f_members type=number placeholder="Members" value="${esc(g.members)}"><input id=f_every type=number placeholder="Post every N days" value="${g.every_days||7}">
+ <select id=f_status>${[['active','Post'],['ask','Ask admin first'],['paused','Paused']].map(([k,l])=>`<option value=${k} ${(g.status||'active')==k?'selected':''}>${l}</option>`).join('')}</select><input id=f_notes placeholder="Rules / notes" value="${esc(g.notes)}"></div>
+ <div class="row" style="margin-top:10px"><button class="btn p" onclick="saveG('${esc(g.id||'')}')">${g.id?'Save':'Add group'}</button>${g.id?`<button class="btn s r" onclick="delG('${esc(g.id)}')">Delete</button>`:''}</div>`}
+function editG(id){const g=G.groups.find(x=>x.id==id);$('#sheet').innerHTML=`<div class="sheet" onclick="if(event.target==this)closeSheet()"><div><div class="row"><h2 class="grow">Edit group</h2><button class="btn s" onclick="closeSheet()">✕</button></div>${gform(g)}</div></div>`}
+async function saveG(id){const b={id,name:$('#f_name').value,url:$('#f_url').value,platform:$('#f_platform').value,lang:$('#f_lang').value,members:$('#f_members').value,every_days:$('#f_every').value,status:$('#f_status').value,notes:$('#f_notes').value};
+ if(!b.name||!b.url)return toast('Name and link, please');await api('/api/group',b);$('#sheet').innerHTML='';groups()}
+async function delG(id){if(confirm('Delete this group?')){await api('/api/group/delete',{id});$('#sheet').innerHTML='';groups()}}
+
+/* ---------------- SETTINGS ---------------- */
+async function settings(){S=(await data()).settings;$('#upd').innerHTML='';const A=S.accounts,a=S.settings.auto||{};
+ const acc=p=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="dot" style="--c:${pcolor(p)}"></span><b class="grow">${P[p][0]}${A[p].name?` <span class="mut">${esc(A[p].name)}</span>`:''}</b>${A[p].connected?'<span class="pill ok">Connected</span>':'<span class="pill q">Not connected</span>'}
+  ${p=='facebook'?`<button class="btn s" onclick="cmeta(this)">Refresh</button>`:''}</div>`;
+ $('#main').innerHTML=`<div class="grid two"><div class="card"><h2>🔗 Accounts</h2>${PUB.map(acc).join('')}<p class="mut">Reconnecting YouTube or TikTok is done from the PC.</p></div>
+ <div class="card"><h2>📱 This device</h2><p class="mut">Signed in with your own key. Works from anywhere; the PC can be off. Add it to your home screen from the browser menu.</p><button class="btn s r" onclick="signOut()">Sign out on this device</button></div></div>
+ <div class="grid two"><div class="card"><h2>🤖 Auto-publish today's reels</h2><p class="mut">Every day from this time (German time; checked hourly), the Arabic and the English reel of the day go to the platforms below.</p>
+  <div class="row"><span class="toggle ${a.on?'on':''}" style="--c:var(--ok)" id=aon onclick="this.classList.toggle('on')">${a.on?'On':'Off'}</span><input type=time id=atime value="${esc(a.time||'18:00')}" style="max-width:130px"></div>
+  <div class="chips" style="margin-top:10px">${PUB.map(p=>`<span class="toggle ${(a.platforms||PUB).includes(p)?'on':''}" style="--c:${pcolor(p)}" data-ap="${p}" onclick="this.classList.toggle('on')">${P[p][0]}</span>`).join('')}</div>
+  <button class="btn p" style="margin-top:12px" onclick="saveAuto()">Save</button></div>
+ <div class="card"><h2>✈️ Telegram channels</h2>${S.telegram_ready?'<span class="pill ok">Bot ready</span>':'<span class="pill q">Bot not set up</span>'}<div style="margin-top:8px">${Object.entries(S.langs).map(([k,n])=>`<div class="row"><span class="grow">${esc(n)}</span><span class="mut">${S.telegram[k]?esc(S.telegram[k]):'no channel yet'}</span></div>`).join('')}</div><p class="mut">One reel a day per channel, automatically, once the channels and bot exist (README.md).</p></div></div>
+ <div class="card"><h2>⚙️ Other</h2><div class="grid two"><div><label class="f">Group posts per day</label><input id=sq type=number value="${esc(S.settings.daily_groups)}"></div><div><label class="f">Apple campaign token (pt), optional</label><input id=spt value="${esc(S.settings.apple_pt||'')}"></div></div>
+ <div class="row" style="margin-top:12px"><button class="btn p" onclick="saveOther()">Save</button><button class="btn s" onclick="refresh(this)">Refresh stats now</button></div></div>`}
+async function cmeta(b){b.disabled=true;await api('/api/connect/meta');settings()}
+async function saveAuto(){const on=$('#aon').classList.contains('on');const ok=await api('/api/settings',{auto:{on,time:$('#atime').value,platforms:[...document.querySelectorAll('[data-ap].on')].map(x=>x.dataset.ap)}});toast(ok?'Saved':'Not saved');settings()}
+async function saveOther(){await api('/api/settings',{daily_groups:+$('#sq').value,apple_pt:$('#spt').value});toast('Saved')}
+
+start();setInterval(async()=>{if(TK&&tab=='home'&&!$('#sheet').innerHTML&&$('#busy').style.display=='none'){await data(true);home()}},300000);
+</script></body></html>

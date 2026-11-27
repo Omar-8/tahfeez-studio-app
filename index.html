@@ -172,7 +172,12 @@ function ttBox(file,cap){const q=esc(file).replace(/'/g,"\\'");window._tt=window
  return `<div style="margin-top:12px;padding:10px 12px;border-radius:14px;background:#25f4ee14;border:1px solid #25f4ee44">
  <div style="font-weight:800;font-size:13px;margin-bottom:8px">♪ TikTok, by hand</div><div class="row" style="gap:8px">
  <button class="btn s" style="background:#25f4ee;color:#032;font-weight:800" onclick="shareVideo('${q}',this)">📤 Share video</button>
- <button class="btn s" onclick="copy(window._tt['${q}'])">📋 Copy TikTok caption</button></div></div>`}
+ <button class="btn s" onclick="copy(window._tt['${q}'])">📋 Copy TikTok caption</button>
+ <button class="btn s" onclick="saveVideo('${q}',this)">💾 Save to phone</button></div></div>`}
+async function saveVideo(file,b){const o=b.textContent;b.disabled=true;b.textContent='Saving…';
+ try{window._vid=window._vid||{};const f=window._vid[file]||new File([await videoBlob(file)],file.replace(/\s+/g,'_'),{type:'video/mp4'});window._vid[file]=f;
+  const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();toast('Saved to Downloads: '+f.name)}
+ catch(e){toast('Could not save: '+e.message)}b.disabled=false;b.textContent=o}
 async function videoBlob(file){
  if(typeof gh=='function'&&typeof REPO!='undefined'&&REPO){/* the cloud app: from the private 'media' branch (GitHub's API allows browser downloads; release files don't) */
   if(!window._media){const r=await gh('/git/trees/media');if(!r.ok)throw new Error('media '+r.status);const j=await r.json();window._media={};(j.tree||[]).forEach(t=>window._media[t.path]=t.sha)}

@@ -124,7 +124,7 @@ function login(){$('#tabs').innerHTML='';$('#upd').innerHTML='';$('#main').inner
  <button class="btn p" style="margin-top:12px" onclick="signIn()">Sign in</button></div>`}
 function signIn(){const r=$('#rp').value.trim(),t=$('#tk').value.trim();if(!/^[\w.-]+\/[\w.-]+$/.test(r)||!t)return toast('Repository as owner/name, and the key');
  REPO=r;GH='https://api.github.com/repos/'+REPO;TK=t;localStorage.ghRepo=r;localStorage.ghToken=t;start()}
-async function start(){if(!TK||!REPO)return login();try{await data(true);render()}catch(e){$('#main').innerHTML=`<div class="err">${esc(e.message)}</div><button class="btn" onclick="signOut()">Sign in again</button>`}}
+async function start(){if(!TK||!REPO)return login();try{await data(true);render();const u=D.home.kpis.updated;if(u&&(Date.now()-new Date(u))>70*60000)api('/api/refresh').then(()=>{if(tab=='home')render()})}catch(e){$('#main').innerHTML=`<div class="err">${esc(e.message)}</div><button class="btn" onclick="signOut()">Sign in again</button>`}}
 function toast(t){const d=document.createElement('div');d.className='toast';d.textContent=t;document.body.append(d);setTimeout(()=>d.remove(),2200)}
 function copy(t){navigator.clipboard?.writeText(t);toast('Copied')}
 const TABS=[['home','🏠','Home'],['reels','🎬','Reels'],['groups','👥','Groups'],['settings','⚙️','Settings']];

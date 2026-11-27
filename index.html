@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src https://api.github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com https://github-releases.githubusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src https://api.github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com https://github-releases.githubusercontent.com; manifest-src 'self'; worker-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
@@ -105,6 +105,7 @@ async function act(payload,label){busy((label||'Working')+'… (about a minute)'
  busy();await data(true);if(!run||run.conclusion!='success'){toast('Something went wrong (see Actions)');return false}return true}
 async function api(p,b){/* the PC version's calls, mapped to workflow requests */
  if(p=='/api/refresh')return act({type:'refresh'},'Refreshing stats');
+ if(p=='/api/push_test')return act({type:'push_test'},'Sending a test notification');
  if(p=='/api/connect/meta')return act({type:'connect_meta'},'Reconnecting Facebook + Instagram');
  if(p=='/api/settings'&&b)return act({type:'settings',...b},'Saving settings');
  if(p=='/api/reel')return act({type:'reel',...b},'Saving');
@@ -309,7 +310,7 @@ async function settings(){S=(await data()).settings;$('#upd').innerHTML='';const
  const acc=p=>`<div class="row" style="padding:10px 0;border-bottom:1px solid var(--line)"><span class="dot" style="--c:${pcolor(p)}"></span><b class="grow">${P[p][0]}${A[p].name?` <span class="mut">${esc(A[p].name)}</span>`:''}</b>${A[p].connected?'<span class="pill ok">Connected</span>':'<span class="pill q">Not connected</span>'}
   ${p=='facebook'?`<button class="btn s" onclick="cmeta(this)">Refresh</button>`:''}</div>`;
  $('#main').innerHTML=`<div class="grid two"><div class="card"><h2>🔗 Accounts</h2>${PUB.map(acc).join('')}<p class="mut">Reconnecting YouTube or TikTok is done from the PC.</p></div>
- <div class="card"><h2>📱 This device</h2><p class="mut">Signed in with your own key. Works from anywhere; the PC can be off. Add it to your home screen from the browser menu.</p><button class="btn s r" onclick="signOut()">Sign out on this device</button></div></div>
+ <div class="card"><h2>📱 This device</h2><p class="mut">Signed in with your own key. Works from anywhere; the PC can be off. Add it to your home screen from the browser menu.</p><h3 style="margin-top:14px">🔔 Daily notification</h3><p class="mut">A notification on this device every day after the 12:00 post, sent by Studio itself.</p><div class="row" style="gap:8px"><button class="btn p s" onclick="pushOn(this)">Turn on</button><button class="btn s" onclick="api('/api/push_test')">Send a test</button></div><p id=pushst class="mut"></p><button class="btn s r" style="margin-top:12px" onclick="signOut()">Sign out on this device</button></div></div>
  <div class="grid two"><div class="card"><h2>🤖 Auto-publish today's reels</h2><p class="mut">Every day from this time (German time; checked hourly), the Arabic and the English reel of the day go to the platforms below.</p>
   <div class="row"><span class="toggle ${a.on?'on':''}" style="--c:var(--ok)" id=aon onclick="this.classList.toggle('on')">${a.on?'On':'Off'}</span><input type=time id=atime value="${esc(a.time||'18:00')}" style="max-width:130px"></div>
   <div class="chips" style="margin-top:10px">${PUB.map(p=>`<span class="toggle ${(a.platforms||PUB).includes(p)?'on':''}" style="--c:${pcolor(p)}" data-ap="${p}" onclick="this.classList.toggle('on')">${P[p][0]}</span>`).join('')}</div>
@@ -322,4 +323,14 @@ async function saveAuto(){const on=$('#aon').classList.contains('on');const ok=a
 async function saveOther(){await api('/api/settings',{daily_groups:+$('#sq').value,apple_pt:$('#spt').value});toast('Saved')}
 
 start();setInterval(async()=>{if(TK&&tab=='home'&&!$('#sheet').innerHTML&&$('#busy').style.display=='none'){await data(true);home()}},300000);
+
+const PUSH_KEY='BFxuWDrDNggzBetx3ziw9vmgBneZ0_5A0HCFqkepePD3DnRkyymWCagkza2bmCvCrgN0LmHZccyTXooK49IG9K4';
+if('serviceWorker' in navigator)navigator.serviceWorker.register('sw.js').catch(()=>{});
+function b64u(s){const p='='.repeat((4-s.length%4)%4),b=atob((s+p).replace(/-/g,'+').replace(/_/g,'/'));return Uint8Array.from(b,c=>c.charCodeAt(0))}
+async function pushOn(btn){const st=$('#pushst');
+ if(!('serviceWorker' in navigator)||!('PushManager' in window)){st.textContent='This browser does not support notifications here. Try Chrome, or install the app first.';return}
+ btn.disabled=true;try{const perm=await Notification.requestPermission();if(perm!='granted'){st.textContent='Notifications were not allowed (check the site settings).';btn.disabled=false;return}
+  const reg=await navigator.serviceWorker.ready;let sub=await reg.pushManager.getSubscription();if(!sub)sub=await reg.pushManager.subscribe({userVisibleOnly:true,applicationServerKey:b64u(PUSH_KEY)});
+  const ok=await act({type:'push_subscribe',sub:sub.toJSON()},'Turning on notifications');st.textContent=ok?'On ✓: a confirmation notification is on its way.':'Could not save.'}
+ catch(e){st.textContent='Could not turn on: '+e.message}btn.disabled=false}
 </script></body></html>

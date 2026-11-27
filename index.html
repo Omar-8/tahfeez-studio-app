@@ -174,10 +174,10 @@ function ttBox(file,cap){const q=esc(file).replace(/'/g,"\\'");window._tt=window
  <button class="btn s" style="background:#25f4ee;color:#032;font-weight:800" onclick="shareVideo('${q}',this)">📤 Share video</button>
  <button class="btn s" onclick="copy(window._tt['${q}'])">📋 Copy TikTok caption</button></div></div>`}
 async function videoBlob(file){
- if(typeof gh=='function'&&typeof REPO!='undefined'&&REPO){/* the cloud app: the reels are private release files */
-  if(!window._assets){const r=await gh('/releases/tags/reels');const j=await r.json();window._assets={};(j.assets||[]).forEach(a=>window._assets[a.name.toLowerCase().replace(/[^0-9a-z]+/g,'.').replace(/^\.|\.$/g,'')]=a.id)}
-  const id=window._assets[file.toLowerCase().replace(/[^0-9a-z]+/g,'.').replace(/^\.|\.$/g,'')];if(!id)throw new Error('not found');
-  const r=await gh('/releases/assets/'+id,{accept:'application/octet-stream'});if(!r.ok)throw new Error('download '+r.status);return r.blob()}
+ if(typeof gh=='function'&&typeof REPO!='undefined'&&REPO){/* the cloud app: from the private 'media' branch (GitHub's API allows browser downloads; release files don't) */
+  if(!window._media){const r=await gh('/git/trees/media');if(!r.ok)throw new Error('media '+r.status);const j=await r.json();window._media={};(j.tree||[]).forEach(t=>window._media[t.path]=t.sha)}
+  const sha=window._media[file];if(!sha)throw new Error('this reel is not in the media branch yet');
+  const r=await gh('/git/blobs/'+sha,{accept:'application/vnd.github.raw+json'});if(!r.ok)throw new Error('download '+r.status);return r.blob()}
  const r=await fetch('/video?f='+enc(file));return r.blob()}
 async function shareVideo(file,b){window._vid=window._vid||{};
  const f=window._vid[file];

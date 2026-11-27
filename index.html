@@ -1,6 +1,6 @@
 <!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src https://api.github.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' 'unsafe-inline'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https:; connect-src https://api.github.com https://objects.githubusercontent.com https://release-assets.githubusercontent.com https://github-releases.githubusercontent.com; manifest-src 'self'; base-uri 'none'; form-action 'none'">
 <meta name="robots" content="noindex,nofollow"><meta name="referrer" content="no-referrer">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#0b1020">
@@ -164,7 +164,31 @@ function todayCard(l){const t=H.plan[l],pr=H.progress[l];if(!t)return `<div clas
  <div style="font-weight:800;font-size:16px;margin:6px 0 2px">${esc(v.topic)}</div><div class="mut">${esc(v.file)}</div>
  <div class="mut" style="margin:8px 0 4px">Round ${pr.round} · ${pr.posted}/${pr.total} posted</div><div class="bar"><i style="width:${pct}%"></i></div>
  <div class="row" style="margin-top:12px;gap:8px">${t.done?`<button class="btn s" onclick="openReel('${esc(v.file).replace(/'/g,"\\'")}')">Details</button>`:`<button class="btn p" onclick="publishSheet('${esc(v.file).replace(/'/g,"\\'")}')">🚀 Publish to all</button>
- <button class="btn s" onclick="reelAct('${esc(v.file).replace(/'/g,"\\'")}','skip')">Skip</button><button class="btn s" onclick="reelAct('${esc(v.file).replace(/'/g,"\\'")}','posted')">Already posted</button>`}</div></div></div>`}
+ <button class="btn s" onclick="reelAct('${esc(v.file).replace(/'/g,"\\'")}','skip')">Skip</button><button class="btn s" onclick="reelAct('${esc(v.file).replace(/'/g,"\\'")}','posted')">Already posted</button>`}</div>
+ ${ttBox(v.file,t.texts.tiktok)}</div></div>`}
+/* TikTok by hand: share the video into the TikTok app, paste the caption */
+function ttBox(file,cap){const q=esc(file).replace(/'/g,"\\'");window._tt=window._tt||{};window._tt[file]=cap;
+ return `<div style="margin-top:12px;padding:10px 12px;border-radius:14px;background:#25f4ee14;border:1px solid #25f4ee44">
+ <div style="font-weight:800;font-size:13px;margin-bottom:8px">♪ TikTok, by hand</div><div class="row" style="gap:8px">
+ <button class="btn s" style="background:#25f4ee;color:#032;font-weight:800" onclick="shareVideo('${q}',this)">📤 Share video</button>
+ <button class="btn s" onclick="copy(window._tt['${q}'])">📋 Copy TikTok caption</button></div></div>`}
+async function videoBlob(file){
+ if(typeof gh=='function'&&typeof REPO!='undefined'&&REPO){/* the cloud app: the reels are private release files */
+  if(!window._assets){const r=await gh('/releases/tags/reels');const j=await r.json();window._assets={};(j.assets||[]).forEach(a=>window._assets[a.name.toLowerCase().replace(/[^0-9a-z]+/g,'.').replace(/^\.|\.$/g,'')]=a.id)}
+  const id=window._assets[file.toLowerCase().replace(/[^0-9a-z]+/g,'.').replace(/^\.|\.$/g,'')];if(!id)throw new Error('not found');
+  const r=await gh('/releases/assets/'+id,{accept:'application/octet-stream'});if(!r.ok)throw new Error('download '+r.status);return r.blob()}
+ const r=await fetch('/video?f='+enc(file));return r.blob()}
+async function shareVideo(file,b){window._vid=window._vid||{};
+ const f=window._vid[file];
+ if(f){/* second tap: share right away (phones allow sharing only straight after a tap) */
+  copy(window._tt[file]||'');
+  if(navigator.canShare&&navigator.canShare({files:[f]})){try{await navigator.share({files:[f]});toast('Caption copied: paste it in TikTok')}catch(e){if(e.name!='AbortError')toast(e.message)}}
+  else{const a=document.createElement('a');a.href=URL.createObjectURL(f);a.download=f.name;document.body.append(a);a.click();a.remove();toast('Downloaded · caption copied')}
+  return}
+ b.disabled=true;b.textContent='Preparing video…';
+ try{const blob=await videoBlob(file);window._vid[file]=new File([blob],file.replace(/\s+/g,'_'),{type:'video/mp4'});
+  b.textContent=(navigator.canShare?'📤 Share to TikTok':'⬇️ Download')}
+ catch(e){b.textContent='📤 Share video';toast('Could not get the video: '+e.message)}b.disabled=false}
 let psort=localStorage.psort||'new';
 function platformPage(p){window._pp=p;const x=H.kpis.platforms[p],list=[...(H.posts[p]||[])];
  const by={new:(a,b)=>b.published.localeCompare(a.published),views:(a,b)=>(b.views||0)-(a.views||0),likes:(a,b)=>(b.likes||0)-(a.likes||0),eng:(a,b)=>(b.engagement||0)-(a.engagement||0)};list.sort(by[psort]);
